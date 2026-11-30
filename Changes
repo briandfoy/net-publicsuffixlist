@@ -1,5 +1,8 @@
 # Changes for Net::PublicSuffixList
 
+1.001 2026-11-30T19:59:31Z
+	* update to user version after several CVE fixes
+
 0.99_03 2026-11-30T07:09:14Z
 	* work harder to avoid quadratic behavior in zero suffix case
 
