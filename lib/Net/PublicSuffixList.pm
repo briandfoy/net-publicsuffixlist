@@ -243,9 +243,21 @@ passing either one.
 =cut
 
 sub remove_suffix ( $self, $suffix ) {
+	my $recheck = 0;
 	foreach my $form ( $self->_forms( $suffix ) ) {
-		delete $self->{suffix}{$form};
+		next unless delete $self->{suffix}{$form};
+		my $depth = ( $form =~ tr/.// ) + 1;
+		$recheck = 1 if $depth >= $self->{max_depth};
 		}
+
+	if( $recheck ) {
+		$self->{max_depth} = 0;
+		foreach my $form ( keys $self->{suffix}->%* ) {
+			my $depth = ( $form =~ tr/.// ) + 1;
+			$self->{max_depth} = $depth if $depth > $self->{max_depth};
+			}
+		}
+
 	$self
 	}
 
