@@ -1,5 +1,8 @@
 # Changes for Net::PublicSuffixList
 
+0.99_03 2026-11-30T07:09:14Z
+	* work harder to avoid quadratic behavior in zero suffix case
+
 0.99_02 2026-11-26T09:41:00Z
 	* Fix Changes
 	* handle exceptions
